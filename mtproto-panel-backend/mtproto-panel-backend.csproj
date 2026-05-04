@@ -8,6 +8,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.1.7" />
+  </ItemGroup>
+
+
+  <ItemGroup>
     <ProjectReference Include="..\mtproto-panel-domain\mtproto-panel-domain.csproj" />
   </ItemGroup>
 

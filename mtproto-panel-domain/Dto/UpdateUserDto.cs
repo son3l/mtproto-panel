@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace mtproto_panel_domain.Dto
+﻿namespace mtproto_panel_domain.Dto
 {
     public class UpdateUserDto
     {

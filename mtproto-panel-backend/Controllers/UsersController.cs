@@ -1,12 +1,13 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using mtproto_panel_backend.Services;
 using mtproto_panel_domain.Dto;
-using mtproto_panel_domain.Models;
 using mtproto_panel_domain.Services;
 
 namespace mtproto_panel_backend.Controllers
 {
     [ApiController]
+    [Authorize(Roles = "Admin")]
     [Route("api/[controller]")]
     public class UsersController(UserService service, ConfigService configService) : ControllerBase
     {
