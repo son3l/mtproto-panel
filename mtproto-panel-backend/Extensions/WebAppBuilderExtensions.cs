@@ -16,7 +16,7 @@ namespace mtproto_panel_backend.Extensions
             builder.Services.AddSingleton<ConfigService>();
             //
             builder.Services.AddScoped<UserService>();
-            builder.Services.AddSingleton<AuthService>();
+            builder.Services.AddScoped<AuthService>();
             //
             builder.Services.AddDbContext<AppDbContext>(opt => opt.UseSqlite(builder.Configuration.GetConnectionString("Default")));
             return builder;

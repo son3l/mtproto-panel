@@ -15,6 +15,8 @@ namespace mtproto_panel_backend.Controllers
         private readonly ConfigService _configService = configService;
 
         [HttpGet]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<IActionResult> Get()
         {
             var users = await _userService.GetAllAsync();
@@ -23,19 +25,24 @@ namespace mtproto_panel_backend.Controllers
             return Ok(users);
         }
         [HttpPost]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status201Created)]
         public async Task<IActionResult> Create(CreateUserDto user)
         {
             if (!user.IsValid())
                 return BadRequest("Invalid user data.");
-            return Ok(await _userService.CreateAsync(user));
+            return CreatedAtAction(nameof(Get), await _userService.CreateAsync(user));
         }
         [HttpDelete("{id:long}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
         public async Task<IActionResult> Delete(long id)
         {
             await _userService.DeleteAsync(id);
             return NoContent();
         }
         [HttpPut("{id:long}")]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<IActionResult> Update(long id, UpdateUserDto user)
         {
             var result = await _userService.UpdateAsync(id, user);
@@ -44,6 +51,7 @@ namespace mtproto_panel_backend.Controllers
             return Ok(result);
         }
         [HttpGet("save-changes")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
         public async Task<IActionResult> GenerateConfig()
         {
             await _configService.GenerateConfigAsync();
