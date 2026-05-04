@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="mtproto-panel-backend/mtproto-panel-backend.csproj" />
+  <Project Path="mtproto-panel-domain/mtproto-panel-domain.csproj" />
+</Solution>

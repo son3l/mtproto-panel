@@ -1,0 +1,52 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using mtproto_panel_backend.Services;
+using mtproto_panel_domain.Dto;
+using mtproto_panel_domain.Models;
+using mtproto_panel_domain.Services;
+
+namespace mtproto_panel_backend.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class UsersController(UserService service, ConfigService configService) : ControllerBase
+    {
+        private readonly UserService _userService = service;
+        private readonly ConfigService _configService = configService;
+
+        [HttpGet]
+        public async Task<IActionResult> Get()
+        {
+            var users = await _userService.GetAllAsync();
+            if (users.Count == 0)
+                return NoContent();
+            return Ok(users);
+        }
+        [HttpPost]
+        public async Task<IActionResult> Create(CreateUserDto user)
+        {
+            if (!user.IsValid())
+                return BadRequest("Invalid user data.");
+            return Ok(await _userService.CreateAsync(user));
+        }
+        [HttpDelete("{id:long}")]
+        public async Task<IActionResult> Delete(long id)
+        {
+            await _userService.DeleteAsync(id);
+            return NoContent();
+        }
+        [HttpPut("{id:long}")]
+        public async Task<IActionResult> Update(long id, UpdateUserDto user)
+        {
+            var result = await _userService.UpdateAsync(id, user);
+            if (result == null) return NotFound();
+
+            return Ok(result);
+        }
+        [HttpGet("save-changes")]
+        public async Task<IActionResult> GenerateConfig()
+        {
+            await _configService.GenerateConfigAsync();
+            return NoContent();
+        }
+    }
+}
