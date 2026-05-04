@@ -28,7 +28,7 @@ namespace mtproto_panel_backend.Services
                 .ToListAsync();
 
             var sb = new StringBuilder();
-
+            // todo show links
             AppendServerConfig(sb, _tlsDomain);
             sb.AppendLine("[access.users]");
             foreach (var user in users)
