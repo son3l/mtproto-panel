@@ -1,15 +1,43 @@
-import { Modal, Input, InputNumber, Switch, DatePicker } from "antd";
+import { Modal, Input, InputNumber, Switch, DatePicker, Button, message, Tooltip } from "antd";
 import { useState } from "react";
+import { ReloadOutlined } from "@ant-design/icons";
 import { api } from "../../api";
 import "../Styles/modal.css";
 
 export default function CreateUserModal({ open, onClose, onCreated }) {
     const [form, setForm] = useState({
         name: "",
+        secret: "",
         maxIps: 5,
         expireAt: null,
         isActive: true
     });
+
+    const [loadingSecret, setLoadingSecret] = useState(false);
+
+    const generateSecret = async () => {
+        setLoadingSecret(true);
+
+        try {
+            const res = await api("/api/users/generate-secret");
+
+            if (!res.ok) {
+                message.error("Не удалось сгенерировать секрет");
+                return;
+            }
+
+            const data = await res.json();
+
+            setForm(prev => ({
+                ...prev,
+                secret: data.secret
+            }));
+        } catch {
+            message.error("Ошибка генерации");
+        } finally {
+            setLoadingSecret(false);
+        }
+    };
 
     const create = async () => {
         await api("/api/users", {
@@ -39,6 +67,26 @@ export default function CreateUserModal({ open, onClose, onCreated }) {
                     setForm({ ...form, name: e.target.value })
                 }
             />
+
+            <Input.Group compact className="modal-field">
+                <Input
+                    style={{ width: "calc(100% - 40px)" }}
+                    placeholder="Secret"
+                    value={form.secret}
+                    onChange={(e) =>
+                        setForm({ ...form, secret: e.target.value })
+                    }
+                />
+
+                <Tooltip title="Generate secret">
+                    <Button
+                        style={{ width: 40 }}
+                        icon={<ReloadOutlined />}
+                        onClick={generateSecret}
+                        loading={loadingSecret}
+                    />
+                </Tooltip>
+            </Input.Group>
 
             <InputNumber
                 className="modal-field"

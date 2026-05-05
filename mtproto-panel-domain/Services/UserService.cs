@@ -16,7 +16,6 @@ namespace mtproto_panel_domain.Services
         public async Task<User> CreateAsync(CreateUserDto user)
         {
             var newUser = user.ToUser();
-            newUser.Secret = GenerateSecret();
             var added = _db.Users.Add(newUser);
             await _db.SaveChangesAsync();
             return added.Entity;
@@ -40,10 +39,6 @@ namespace mtproto_panel_domain.Services
             user.IsActive = updated.IsActive;
             await _db.SaveChangesAsync();
             return user;
-        }
-        private static string GenerateSecret()
-        {
-            return Convert.ToHexString(RandomNumberGenerator.GetBytes(16)).ToLower();
         }
     }
 }

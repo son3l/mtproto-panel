@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using mtproto_panel_backend.Services;
 using mtproto_panel_domain.Dto;
 using mtproto_panel_domain.Services;
+using System.Security.Cryptography;
 
 namespace mtproto_panel_backend.Controllers
 {
@@ -56,6 +57,12 @@ namespace mtproto_panel_backend.Controllers
         {
             await _configService.GenerateConfigAsync();
             return NoContent();
+        }
+        [HttpGet("generate-secret")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public async Task<IActionResult> GenerateSecret()
+        {
+            return Ok(new { secret = Convert.ToHexString(RandomNumberGenerator.GetBytes(16)).ToLower() });
         }
     }
 }
