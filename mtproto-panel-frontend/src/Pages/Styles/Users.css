@@ -1,0 +1,36 @@
+.users-page {
+    padding: 24px;
+    background: #f5f7fb;
+    min-height: 100vh;
+}
+
+/* верхняя панель */
+.users-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+/* кнопка Add */
+.users-add-btn {
+    border-radius: 10px;
+    height: 40px;
+}
+
+/* контейнер таблицы */
+.users-card {
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+    /* чуть мягче таблица */
+    .users-card .ant-table {
+        border-radius: 16px;
+    }
+
+/* модалки (если нужно чуть сгладить) */
+.ant-modal-content {
+    border-radius: 14px !important;
+}

@@ -1,0 +1,35 @@
+.app-layout {
+    min-height: 100vh;
+}
+
+/* sidebar */
+.app-sider {
+    background: #ffffff !important;
+    border-right: 1px solid #eef0f4;
+}
+
+.app-logo {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    font-weight: 600;
+    font-size: 16px;
+    color: #1f2937;
+}
+
+/* header */
+.app-header {
+    background: #ffffff;
+    border-bottom: 1px solid #eef0f4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+/* контент */
+.app-content {
+    padding: 24px;
+    background: #f5f7fb;
+}

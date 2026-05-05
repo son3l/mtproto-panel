@@ -1,0 +1,28 @@
+
+/* контейнер модалки */
+.clean-modal .ant-modal-content {
+    border-radius: 16px;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* header */
+.clean-modal .ant-modal-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid #eef0f4;
+}
+
+/* body */
+.clean-modal .ant-modal-body {
+    padding: 20px;
+}
+
+/* кнопки */
+.clean-modal .ant-modal-footer {
+    padding: 12px 20px;
+}
+
+/* поля */
+.modal-field {
+    margin-bottom: 12px;
+}
