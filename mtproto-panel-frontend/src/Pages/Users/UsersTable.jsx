@@ -1,7 +1,26 @@
-import { Table, Button, Space, Popconfirm } from "antd";
-import { EditOutlined, DeleteOutlined } from "@ant-design/icons";
-
+import { Table, Button, Space, Popconfirm, message } from "antd";
+import { EditOutlined, DeleteOutlined, LinkOutlined } from "@ant-design/icons";
+import { api } from "../../api"; 
 export default function UsersTable({ users, onDelete, onEdit }) {
+    const getUrl = async (username) => {
+        try {
+            const res = await api(`/api/users/get-url/${username}`);
+
+            if (!res.ok) {
+                message.error("Failed to get URL");
+                return;
+            }
+
+            const data = await res.json();
+
+            await navigator.clipboard.writeText(data.link);
+
+            message.success("URL copied to clipboard");
+        } catch (e) {
+            message.error("Error getting URL");
+            console.log(e);
+        }
+    };
     return (
         <Table
             dataSource={users}
@@ -32,6 +51,12 @@ export default function UsersTable({ users, onDelete, onEdit }) {
                     width: 120,
                     render: (_, u) => (
                         <Space>
+                            <Button
+                                type="text"
+                                icon={<LinkOutlined />}
+                                onClick={() => getUrl(u.name)}
+                            />
+
                             <Button
                                 type="text"
                                 icon={<EditOutlined />}

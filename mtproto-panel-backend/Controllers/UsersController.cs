@@ -4,16 +4,18 @@ using mtproto_panel_backend.Services;
 using mtproto_panel_domain.Dto;
 using mtproto_panel_domain.Services;
 using System.Security.Cryptography;
+using System.Text.Json;
 
 namespace mtproto_panel_backend.Controllers
 {
     [ApiController]
     [Authorize(Roles = "Admin")]
     [Route("api/[controller]")]
-    public class UsersController(UserService service, ConfigService configService) : ControllerBase
+    public class UsersController(UserService service, ConfigService configService, IConfiguration configuration) : ControllerBase
     {
         private readonly UserService _userService = service;
         private readonly ConfigService _configService = configService;
+        private readonly string _TelemtAPIAddress = configuration["TelemtAPIAddress"] ?? "telemt:9091";
 
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
@@ -51,7 +53,7 @@ namespace mtproto_panel_backend.Controllers
 
             return Ok(result);
         }
-        [HttpGet("save-changes")]
+        [HttpPost("save-changes")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         public async Task<IActionResult> GenerateConfig()
         {
@@ -63,6 +65,25 @@ namespace mtproto_panel_backend.Controllers
         public async Task<IActionResult> GenerateSecret()
         {
             return Ok(new { secret = Convert.ToHexString(RandomNumberGenerator.GetBytes(16)).ToLower() });
+        }
+        [HttpGet("get-url/{username}")]
+        public async Task<IActionResult> GetUrl(string username)
+        {
+            using HttpClient client = new();
+            using var res = await client.GetAsync($"http://{_TelemtAPIAddress}/v1/users/{username}");
+            using var doc = JsonDocument.Parse(await res.Content.ReadAsStringAsync());
+            if (doc.RootElement.TryGetProperty("data", out var data) &&
+                data.TryGetProperty("links", out var links) &&
+                links.TryGetProperty("tls", out var tls) &&
+                tls.GetArrayLength() > 0)
+            {
+                var link = tls[0].GetString();
+                return Ok(new { link });
+            }
+            else 
+            {
+                return NotFound();
+            }
         }
     }
 }
