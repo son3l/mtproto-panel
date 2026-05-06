@@ -15,7 +15,7 @@ namespace mtproto_panel_backend.Extensions
             db.Database.Migrate();
             if (!db.PanelUsers.Any())
             {
-                var adminUser = new mtproto_panel_domain.Models.PanelUser
+                var adminUser = new mtproto_panel_domain.Models.Panel.PanelUser
                 {
                     Username = adminUsername,
                     PasswordHash = Convert.ToBase64String(SHA256.HashData(Encoding.UTF8.GetBytes(adminPassword))),

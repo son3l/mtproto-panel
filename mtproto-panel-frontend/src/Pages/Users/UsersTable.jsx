@@ -21,6 +21,7 @@ export default function UsersTable({ users, onDelete, onEdit }) {
             console.log(e);
         }
     };
+
     return (
         <Table
             dataSource={users}

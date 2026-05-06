@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace mtproto_panel_domain.Models
+namespace mtproto_panel_domain.Models.TelemtDB
 {
     public class BaseEntity
     {
@@ -9,6 +9,5 @@ namespace mtproto_panel_domain.Models
         [Key]
         public long Id { get; set; }
         public required string Name { get; set; } = null!;
-
     }
 }

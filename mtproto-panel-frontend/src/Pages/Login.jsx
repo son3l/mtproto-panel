@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Input, Card, message } from "antd";
+import { Button, Input, Card, App } from "antd";
 import { setToken } from "../auth.js";
 import "./styles/login.css";
 
@@ -7,6 +7,7 @@ export default function Login({ onLogin }) {
     const [login, setLogin] = useState("");
     const [password, setPassword] = useState("");
     const [loading, setLoading] = useState(false);
+    const { message } = App.useApp();
 
     const submit = async () => {
         setLoading(true);
@@ -24,18 +25,18 @@ export default function Login({ onLogin }) {
             });
 
             if (!res.ok) {
-                message.error("Неверный логин или пароль");
+                message.error("Invalid username or password");
                 return;
             }
 
             const data = await res.json();
             setToken(data.token);
 
-            message.success("Добро пожаловать 👋");
+            message.success("Welcome");
             onLogin();
 
         } catch {
-            message.error("Ошибка сервера");
+            message.error("Server error");
         } finally {
             setLoading(false);
         }
@@ -43,7 +44,7 @@ export default function Login({ onLogin }) {
 
     return (
         <div className="login-wrapper">
-            <Card className="login-card" bordered={false}>
+            <Card className="login-card">
                 <h2 className="login-title">Sign in</h2>
 
                 <Input

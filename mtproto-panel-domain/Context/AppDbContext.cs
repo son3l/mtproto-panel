@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using mtproto_panel_domain.Models;
+using mtproto_panel_domain.Models.Panel;
+using mtproto_panel_domain.Models.TelemtDB;
 
 namespace mtproto_panel_domain.Context
 {

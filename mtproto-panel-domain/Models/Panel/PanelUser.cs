@@ -1,4 +1,4 @@
-﻿namespace mtproto_panel_domain.Models
+﻿namespace mtproto_panel_domain.Models.Panel
 {
     public class PanelUser
     {

@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
-using mtproto_panel_domain.Models;
+using mtproto_panel_domain.Models.Panel;
 using System;
 using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;

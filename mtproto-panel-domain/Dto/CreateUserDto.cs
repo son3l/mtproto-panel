@@ -1,4 +1,4 @@
-﻿using mtproto_panel_domain.Models;
+﻿using mtproto_panel_domain.Models.TelemtDB;
 
 namespace mtproto_panel_domain.Dto
 {
@@ -12,17 +12,6 @@ namespace mtproto_panel_domain.Dto
         public bool IsValid()
         {
             return !string.IsNullOrEmpty(Name) && MaxIps > 0 && !string.IsNullOrEmpty(Secret);
-        }
-        public User ToUser()
-        {
-            return new User
-            {
-                Secret = this.Secret,
-                Name = this.Name,
-                MaxIps = this.MaxIps,
-                ExpireAt = this.ExpireAt,
-                IsActive = this.IsActive
-            };
         }
     }
 }

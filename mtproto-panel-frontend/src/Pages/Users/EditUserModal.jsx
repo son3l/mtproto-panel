@@ -9,7 +9,6 @@ export default function EditUserModal({ open, onClose, user, onUpdated }) {
         isActive: user?.isActive ?? true,
         expireAt: user?.expireAt ?? null
     }));
-
     const update = async () => {
         await api(`/api/users/${user.id}`, {
             method: "PUT",
@@ -19,46 +18,41 @@ export default function EditUserModal({ open, onClose, user, onUpdated }) {
         onClose();
         onUpdated();
     };
-
+    if (!user) return null;
     return (
         <Modal
             open={open}
             onOk={update}
             onCancel={onClose}
-            title="Edit user"
+            title={`Edit user: ${user.id}`}
             width={420}
-            className="clean-modal"
             okText="Save"
+            destroyOnHidden={true}
         >
-            <InputNumber
-                className="modal-field"
-                style={{ width: "100%" }}
-                value={form.maxIps}
-                onChange={(v) =>
-                    setForm({ ...form, maxIps: v })
-                }
-            />
-
-            <DatePicker
-                className="modal-field"
-                style={{ width: "100%" }}
-                value={form.expireAt ? dayjs(form.expireAt) : null}
-                onChange={(d) =>
-                    setForm({
-                        ...form,
-                        expireAt: d ? d.toISOString() : null
-                    })
-                }
-            />
-
-            <div style={{ display: "flex", justifyContent: "space-between" }}>
-                <span>Active</span>
-                <Switch
-                    checked={form.isActive}
-                    onChange={(v) =>
-                        setForm({ ...form, isActive: v })
-                    }
+            <div className="modal-content" style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
+                <InputNumber
+                    style={{ width: "100%" }}
+                    value={form.maxIps}
+                    placeholder="Max IPs"
+                    onChange={(v) => setForm(prev => ({ ...prev, maxIps: v }))}
                 />
+
+                <DatePicker
+                    style={{ width: "100%" }}
+                    value={form.expireAt ? dayjs(form.expireAt) : null}
+                    onChange={(d) => setForm(prev => ({
+                        ...prev,
+                        expireAt: d ? d.toISOString() : null
+                    }))}
+                />
+
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <span>Active Status</span>
+                    <Switch
+                        checked={form.isActive}
+                        onChange={(v) => setForm(prev => ({ ...prev, isActive: v }))}
+                    />
+                </div>
             </div>
         </Modal>
     );

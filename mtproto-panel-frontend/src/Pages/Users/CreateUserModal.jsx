@@ -1,4 +1,4 @@
-import { Modal, Input, InputNumber, Switch, DatePicker, Button, message, Tooltip } from "antd";
+import { Modal, Input, Space, InputNumber, Switch, DatePicker, Button, message, Tooltip } from "antd";
 import { useState } from "react";
 import { ReloadOutlined } from "@ant-design/icons";
 import { api } from "../../api";
@@ -68,7 +68,9 @@ export default function CreateUserModal({ open, onClose, onCreated }) {
                 }
             />
 
-            <Input.Group compact className="modal-field">
+            <Space.Compact
+                style={{ width: "100%" }}
+                className="modal-field">
                 <Input
                     style={{ width: "calc(100% - 40px)" }}
                     placeholder="Secret"
@@ -86,7 +88,7 @@ export default function CreateUserModal({ open, onClose, onCreated }) {
                         loading={loadingSecret}
                     />
                 </Tooltip>
-            </Input.Group>
+            </Space.Compact>
 
             <InputNumber
                 className="modal-field"

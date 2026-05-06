@@ -14,6 +14,7 @@ namespace mtproto_panel_backend.Extensions
         {
             builder.Services.AddSingleton<JwtService>();
             builder.Services.AddSingleton<ConfigService>();
+            builder.Services.AddSingleton<TelemtApiService>();
             //
             builder.Services.AddScoped<UserService>();
             builder.Services.AddScoped<AuthService>();
