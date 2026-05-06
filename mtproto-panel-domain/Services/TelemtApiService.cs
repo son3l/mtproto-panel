@@ -14,7 +14,6 @@ namespace mtproto_panel_domain.Services
         public async Task<bool> CreateUser(CreateUserRequest userRequest)
         {
             using HttpClient client = new();
-            var conten = JsonSerializer.Serialize(userRequest);
             using var res = await client.PostAsync($"http://{_TelemtAPIAddress}/v1/users", new StringContent(JsonSerializer.Serialize(userRequest), Encoding.UTF8, "application/json"));
             return res.IsSuccessStatusCode;
         }
