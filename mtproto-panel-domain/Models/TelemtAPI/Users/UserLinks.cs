@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Text.Json.Serialization;
 
-namespace mtproto_panel_domain.Models.TelemtAPI
+namespace mtproto_panel_domain.Models.TelemtAPI.Users
 {
     public class UserLinks
     {

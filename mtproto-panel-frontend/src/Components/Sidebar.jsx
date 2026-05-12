@@ -1,15 +1,30 @@
 import { Menu } from "antd";
-import { UserOutlined } from "@ant-design/icons";
+import {
+    UserOutlined,
+    DashboardOutlined
+} from "@ant-design/icons";
+
+import { useNavigate, useLocation } from "react-router-dom";
 
 export default function Sidebar() {
+
+    const navigate = useNavigate();
+    const location = useLocation();
+
     return (
         <Menu
             mode="inline"
-            defaultSelectedKeys={["users"]}
+            selectedKeys={[location.pathname]}
             style={{ border: "none" }}
+            onClick={(e) => navigate(e.key)}
             items={[
                 {
-                    key: "users",
+                    key: "/",
+                    icon: <DashboardOutlined />,
+                    label: "Dashboard"
+                },
+                {
+                    key: "/users",
                     icon: <UserOutlined />,
                     label: "Users"
                 }

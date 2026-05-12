@@ -1,6 +1,6 @@
 ﻿using mtproto_panel_domain.Dto;
 using mtproto_panel_domain.Dto.TelemtAPI;
-using mtproto_panel_domain.Models.TelemtAPI;
+using mtproto_panel_domain.Models.TelemtAPI.Users;
 using mtproto_panel_domain.Models.TelemtDB;
 using System;
 using System.Collections.Generic;

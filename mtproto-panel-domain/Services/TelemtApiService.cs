@@ -1,6 +1,9 @@
 ﻿using Microsoft.Extensions.Configuration;
 using mtproto_panel_domain.Dto.TelemtAPI;
-using mtproto_panel_domain.Models.TelemtAPI;
+using mtproto_panel_domain.Models.TelemtAPI.Status;
+using mtproto_panel_domain.Models.TelemtAPI.Status.MePool;
+using mtproto_panel_domain.Models.TelemtAPI.Status.Upsteams;
+using mtproto_panel_domain.Models.TelemtAPI.Users;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -39,5 +42,62 @@ namespace mtproto_panel_domain.Services
             var result = JsonSerializer.Deserialize<ApiResponse<List<UserInfo>>>(content);
             return result?.Data ?? [];
         }
+        public async Task<UserInfo?> GetUser(string username)
+        {
+            using HttpClient client = new();
+            using var res = await client.GetAsync($"http://{_TelemtAPIAddress}/v1/users/{username}");
+            if (!res.IsSuccessStatusCode)
+                return null;
+            var content = await res.Content.ReadAsStringAsync();
+            var result = JsonSerializer.Deserialize<ApiResponse<UserInfo>>(content);
+            return result?.Data;
+        }
+        public async Task<SummaryProxyData> GetSummaryProxyData()
+        {
+            using HttpClient client = new();
+            using var res = await client.GetAsync($"http://{_TelemtAPIAddress}/v1/stats/summary");
+            if (!res.IsSuccessStatusCode)
+                return new SummaryProxyData();
+            var content = await res.Content.ReadAsStringAsync();
+            var result = JsonSerializer.Deserialize<ApiResponse<SummaryProxyData>>(content);
+            return result?.Data ?? new SummaryProxyData();
+        }
+        public async Task<UpstreamsData> GetUpstreamsData()
+        {
+            using HttpClient client = new();
+            using var res = await client.GetAsync($"http://{_TelemtAPIAddress}/v1/stats/upstreams");
+            if (!res.IsSuccessStatusCode)
+                return new UpstreamsData();
+            var content = await res.Content.ReadAsStringAsync();
+            var result = JsonSerializer.Deserialize<ApiResponse<UpstreamsData>>(content);
+            return result?.Data ?? new UpstreamsData();
+        }
+        public async Task<SystemInfoDto> GetSystemInfo()
+        {
+            using HttpClient client = new();
+            using var res = await client.GetAsync($"http://{_TelemtAPIAddress}/v1/system/info");
+
+            if (!res.IsSuccessStatusCode)
+                return new SystemInfoDto();
+
+            var content = await res.Content.ReadAsStringAsync();
+            var result = JsonSerializer.Deserialize<ApiResponse<SystemInfoDto>>(content);
+
+            return result?.Data ?? new SystemInfoDto();
+        }
+        public async Task<MePoolState> GetMePoolState()
+        {
+            using HttpClient client = new();
+            using var res = await client.GetAsync($"http://{_TelemtAPIAddress}/v1/runtime/me_pool_state");
+
+            if (!res.IsSuccessStatusCode)
+                return new MePoolState();
+
+            var content = await res.Content.ReadAsStringAsync();
+            var result = JsonSerializer.Deserialize<ApiResponse<MePoolResponce>>(content);
+
+            return result?.Data?.State ?? new MePoolState();
+        }
+
     }
 }
