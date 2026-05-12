@@ -4,6 +4,6 @@
     {
         public int MaxIps { get; set; } = 5;
         public DateTime? ExpireAt { get; set; }
-        public bool IsActive { get; set; } = true;
+        public ulong? DataQuotaBytes { get; set; }
     }
 }

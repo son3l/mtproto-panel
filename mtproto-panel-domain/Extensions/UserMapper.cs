@@ -1,5 +1,6 @@
 ﻿using mtproto_panel_domain.Dto;
 using mtproto_panel_domain.Dto.TelemtAPI;
+using mtproto_panel_domain.Models.TelemtAPI;
 using mtproto_panel_domain.Models.TelemtDB;
 using System;
 using System.Collections.Generic;
@@ -16,7 +17,16 @@ namespace mtproto_panel_domain.Extensions
                 Secret = dto.Secret,
                 MaxIps = dto.MaxIps,
                 ExpireAt = dto.ExpireAt,
-                IsActive = dto.IsActive
+                DataQuotaBytes = dto.DataQuotaBytes,
+            };
+        public static User ToEntity(this UserInfo dto)
+            => new()
+            {
+                Name = dto.Username,
+                MaxIps = dto.MaxUniqueIps ?? 0,
+                ExpireAt = dto.Expiration,
+                DataQuotaBytes = dto.DataQuotaBytes,
+                TlsLink = dto.Links?.Tls.FirstOrDefault() ?? "none",
             };
 
         public static CreateUserRequest ToApi(this CreateUserDto dto)
@@ -25,7 +35,8 @@ namespace mtproto_panel_domain.Extensions
                 Username = dto.Name,
                 Secret = dto.Secret,
                 MaxUniqueIps = dto.MaxIps,
-                Expiration = dto.ExpireAt
+                Expiration = dto.ExpireAt,
+                DataQuotaBytes = dto.DataQuotaBytes,
             };
 
         public static PatchUserRequest ToApiPatch(this UpdateUserDto dto)
@@ -33,6 +44,7 @@ namespace mtproto_panel_domain.Extensions
             {
                 MaxUniqueIps = dto.MaxIps,
                 Expiration = dto.ExpireAt,
+                DataQuotaBytes = dto.DataQuotaBytes,
             };
     }
 }

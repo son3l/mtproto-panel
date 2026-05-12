@@ -5,6 +5,8 @@
         public string Secret { get; set; } = null!;
         public int MaxIps { get; set; } = 5;
         public DateTime? ExpireAt { get; set; }
-        public bool IsActive { get; set; } = true;
+        public int ActiveUniqueIps { get; set; }
+        public ulong? DataQuotaBytes { get; set; }
+        public string TlsLink { get; set; } = null!;
     }
 }

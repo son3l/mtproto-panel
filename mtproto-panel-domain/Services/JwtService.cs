@@ -24,7 +24,6 @@ namespace mtproto_panel_domain.Services
             {
             new Claim(ClaimTypes.Name, user.Username),
             new Claim(ClaimTypes.Role, user.Role),
-            new Claim("userId", user.Id.ToString())
         };
 
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_key));

@@ -29,16 +29,6 @@ namespace mtproto_panel_domain.Services
             using var res = await client.DeleteAsync($"http://{_TelemtAPIAddress}/v1/users/{username}");
             return res.IsSuccessStatusCode;
         }
-        public async Task<string?> GetUserUrl(string username)
-        {
-            using HttpClient client = new();
-            using var res = await client.GetAsync($"http://{_TelemtAPIAddress}/v1/users/{username}");
-            if (!res.IsSuccessStatusCode)
-                return null;
-            var content = await res.Content.ReadAsStringAsync();
-            var result = JsonSerializer.Deserialize<ApiResponse<UserInfo>>(content);
-            return result?.Data?.Links?.Tls.FirstOrDefault();
-        }
         public async Task<List<UserInfo>> GetAllUsers()
         {
             using HttpClient client = new();
