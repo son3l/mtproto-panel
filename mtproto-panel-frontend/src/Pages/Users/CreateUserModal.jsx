@@ -1,52 +1,99 @@
-import { Modal, Input, Space, InputNumber, Switch, DatePicker, Button, message, Tooltip } from "antd";
-import { useState } from "react";
-import { ReloadOutlined } from "@ant-design/icons";
-import { api } from "../../api";
-import "../Styles/modal.css";
+import {
+    Modal,
+    Form,
+    Input,
+    InputNumber,
+    DatePicker,
+    Button,
+    Space,
+    Tooltip,
+    message
+} from "antd";
 
-export default function CreateUserModal({ open, onClose, onCreated }) {
-    const [form, setForm] = useState({
-        name: "",
-        secret: "",
-        maxIps: 5,
-        expireAt: null,
-        isActive: true
-    });
+import { ReloadOutlined } from "@ant-design/icons";
+import { useState } from "react";
+
+import { api } from "../../api";
+
+const GB = 1024 * 1024 * 1024;
+
+export default function CreateUserModal({
+    open,
+    onClose,
+    onCreated
+}) {
+
+    const [form] = Form.useForm();
 
     const [loadingSecret, setLoadingSecret] = useState(false);
+    const [loadingCreate, setLoadingCreate] = useState(false);
 
     const generateSecret = async () => {
+
         setLoadingSecret(true);
 
         try {
+
             const res = await api("/api/users/generate-secret");
 
             if (!res.ok) {
-                message.error("Не удалось сгенерировать секрет");
+                message.error("Failed to generate secret");
                 return;
             }
 
             const data = await res.json();
 
-            setForm(prev => ({
-                ...prev,
-                secret: data.secret
-            }));
+            form.setFieldValue("secret", data.secret);
+
         } catch {
-            message.error("Ошибка генерации");
+
+            message.error("Generation error");
+
         } finally {
+
             setLoadingSecret(false);
         }
     };
 
-    const create = async () => {
-        await api("/api/users", {
-            method: "POST",
-            body: JSON.stringify(form)
-        });
+    const reset = () => {
+        form.resetFields();
+    };
 
-        onClose();
-        onCreated();
+    const create = async () => {
+
+        try {
+
+            const values = await form.validateFields();
+
+            setLoadingCreate(true);
+
+            const payload = {
+                ...values,
+                expireAt: values.expireAt
+                    ? values.expireAt.toISOString()
+                    : null
+            };
+
+            const res = await api("/api/users", {
+                method: "POST",
+                body: JSON.stringify(payload)
+            });
+
+            if (!res.ok) {
+                message.error("Failed to create user");
+                return;
+            }
+
+            message.success("User created");
+
+            reset();
+
+            onClose();
+            onCreated();
+
+        } finally {
+            setLoadingCreate(false);
+        }
     };
 
     return (
@@ -56,69 +103,100 @@ export default function CreateUserModal({ open, onClose, onCreated }) {
             onCancel={onClose}
             title="Create user"
             width={420}
-            className="clean-modal"
             okText="Create"
+            confirmLoading={loadingCreate}
+            destroyOnHidden
         >
-            <Input
-                className="modal-field"
-                placeholder="Name"
-                value={form.name}
-                onChange={(e) =>
-                    setForm({ ...form, name: e.target.value })
-                }
-            />
 
-            <Space.Compact
-                style={{ width: "100%" }}
-                className="modal-field">
-                <Input
-                    style={{ width: "calc(100% - 40px)" }}
-                    placeholder="Secret"
-                    value={form.secret}
-                    onChange={(e) =>
-                        setForm({ ...form, secret: e.target.value })
-                    }
-                />
+            <Form
+                form={form}
+                layout="vertical"
+                initialValues={{
+                    name: "",
+                    secret: "",
+                    maxIps: 5,
+                    expireAt: null,
+                    dataQuotaBytes: null
+                }}
+            >
 
-                <Tooltip title="Generate secret">
-                    <Button
-                        style={{ width: 40 }}
-                        icon={<ReloadOutlined />}
-                        onClick={generateSecret}
-                        loading={loadingSecret}
+                <Form.Item
+                    label="Username"
+                    name="name"
+                    rules={[
+                        { required: true, message: "Enter username" }
+                    ]}
+                >
+                    <Input placeholder="Username" />
+                </Form.Item>
+
+                <Form.Item label="Secret" required>
+                    <Space.Compact style={{ width: "100%" }}>
+
+                        <Form.Item
+                            name="secret"
+                            noStyle
+                        >
+                            <Input placeholder="Secret" />
+                        </Form.Item>
+
+                        <Tooltip title="Generate secret">
+                            <Button
+                                icon={<ReloadOutlined />}
+                                loading={loadingSecret}
+                                onClick={generateSecret}
+                            />
+                        </Tooltip>
+
+                    </Space.Compact>
+                </Form.Item>
+
+                <Form.Item
+                    label="Max IPs"
+                    name="maxIps"
+                    rules={[
+                        { required: false }
+                    ]}
+                >
+                    <InputNumber
+                        style={{ width: "100%" }}
+                        min={0}
                     />
-                </Tooltip>
-            </Space.Compact>
+                </Form.Item>
 
-            <InputNumber
-                className="modal-field"
-                style={{ width: "100%" }}
-                value={form.maxIps}
-                onChange={(v) =>
-                    setForm({ ...form, maxIps: v })
-                }
-            />
+                <Form.Item
+                    label="Expire At"
+                    name="expireAt"
+                >
+                    <DatePicker
+                        style={{ width: "100%" }}
+                        showTime={false}
+                    />
+                </Form.Item>
 
-            <DatePicker
-                className="modal-field"
-                style={{ width: "100%" }}
-                onChange={(d) =>
-                    setForm({
-                        ...form,
-                        expireAt: d ? d.toISOString() : null
-                    })
-                }
-            />
-
-            <div style={{ display: "flex", justifyContent: "space-between" }}>
-                <span>Active</span>
-                <Switch
-                    checked={form.isActive}
-                    onChange={(v) =>
-                        setForm({ ...form, isActive: v })
+                <Form.Item
+                    label="Data Quota (GB)"
+                    name="dataQuotaBytes"
+                    getValueProps={(value) => ({
+                        value: value != null
+                            ? value / GB
+                            : null
+                    })}
+                    getValueFromEvent={(v) =>
+                        v == null
+                            ? null
+                            : Math.round(v * GB)
                     }
-                />
-            </div>
+                >
+                    <InputNumber
+                        style={{ width: "100%" }}
+                        min={0}
+                        placeholder="Unlimited"
+                    />
+                </Form.Item>
+
+            </Form>
+
         </Modal>
     );
 }

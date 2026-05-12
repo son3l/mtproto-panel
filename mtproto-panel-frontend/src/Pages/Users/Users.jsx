@@ -5,24 +5,31 @@ import "../Styles/Users.css";
 import UsersTable from "./UsersTable";
 import CreateUserModal from "./CreateUserModal";
 import EditUserModal from "./EditUserModal";
-
+import {
+    ReloadOutlined
+} from "@ant-design/icons";
 export default function UsersPage() {
     const [users, setUsers] = useState([]);
 
     const [createOpen, setCreateOpen] = useState(false);
     const [editOpen, setEditOpen] = useState(false);
     const [editingUser, setEditingUser] = useState(null);
+    const [loading, setLoading] = useState(false);
 
     const load = async () => {
-        const res = await api("/api/users");
-        if (res.status === 204) {
-            setUsers([]);
-            return;
+        setLoading(true);
+        try {
+            const res = await api("/api/users");
+            if (res.status === 204) {
+                setUsers([]);
+                return;
+            }
+            const data = await res.json();
+            setUsers(data);
+        } finally {
+            setLoading(false);
         }
-        const data = await res.json();
-        setUsers(data);
     };
-
     const didLoad = useRef(false);
 
     useEffect(() => {
@@ -46,21 +53,42 @@ export default function UsersPage() {
         <div className="users-page">
 
             <div className="users-header">
+
                 <h2 style={{ margin: 0, color: "#1f2937" }}>
                     Users
                 </h2>
 
-                <Button
-                    type="primary"
-                    className="users-add-btn"
-                    onClick={() => setCreateOpen(true)}
-                >
-                    Add user
-                </Button>
+                <div
+                    style={{
+                        display: "flex",
+                        gap: 10
+                    }}>
+
+                    <Button
+                        type="primary"
+                        ghost
+                        className="users-add-btn"
+                        icon={<ReloadOutlined />}
+                        onClick={load}
+                        loading={loading}>
+                        Refresh
+                    </Button>
+
+                    <Button
+                        type="primary"
+                        className="users-add-btn"
+                        onClick={() => setCreateOpen(true)}
+                    >
+                        Add user
+                    </Button>
+
+                </div>
+
             </div>
 
             <Card className="users-card" variant="borderless">
                 <UsersTable
+                    loading={loading}
                     users={users}
                     onDelete={remove}
                     onEdit={openEdit}

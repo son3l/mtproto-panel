@@ -6,12 +6,12 @@ namespace mtproto_panel_domain.Dto
     {
         public string Name { get; set; } = null!;
         public string Secret { get; set; } = null!;
-        public int MaxIps { get; set; } = 5;
+        public int? MaxIps { get; set; }
         public DateTime? ExpireAt { get; set; }
         public ulong? DataQuotaBytes { get; set; }
         public bool IsValid()
         {
-            return !string.IsNullOrEmpty(Name) && MaxIps > 0 && !string.IsNullOrEmpty(Secret);
+            return !string.IsNullOrEmpty(Name) && !string.IsNullOrEmpty(Secret);
         }
     }
 }

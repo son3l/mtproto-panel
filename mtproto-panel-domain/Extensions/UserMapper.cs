@@ -27,6 +27,8 @@ namespace mtproto_panel_domain.Extensions
                 ExpireAt = dto.Expiration,
                 DataQuotaBytes = dto.DataQuotaBytes,
                 TlsLink = dto.Links?.Tls.FirstOrDefault() ?? "none",
+                ActiveUniqueIps = dto.ActiveUniqueIps,
+                ActiveSessions = dto.CurrentConnections > int.MaxValue ? int.MaxValue : (int)dto.CurrentConnections,
             };
 
         public static CreateUserRequest ToApi(this CreateUserDto dto)
